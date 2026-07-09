@@ -16,6 +16,7 @@ client_scripts {
     -- Bridges
     'client/bridges/qb.lua',
     'client/bridges/esx.lua',
+    -- Insert your custom bridges here
 
     -- Custom should load last
     'client/bridges/custom.lua',

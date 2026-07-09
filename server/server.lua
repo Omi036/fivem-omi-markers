@@ -1,8 +1,6 @@
 -- Gathers all the markers loaded in the database 
 local function fetchMarkers()
-    local response = MySQL.query.await('SELECT * FROM `omi_markers` ORDER BY `name`')
-    if not response then return {} end
-    return response
+    return DB.GetMarkers();
 end
 
 
@@ -24,13 +22,7 @@ function saveMarker(data)
     local src = source
     if not playerIsAllowed(src) then return end
 
-    MySQL.insert.await(
-        'INSERT INTO `omi_markers` (name, texture, size, color_r, color_g, color_b, pos_x, pos_y, pos_z, distance, job, transparency) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        {
-            data.name, data.texture, data.size or 1, data.color_r, data.color_g, data.color_b,
-            data.pos_x, data.pos_y, data.pos_z, data.distance or 0, data.job or nil, data.transparency or 200
-        }
-    )
+    DB.InsertMarker(data)
 
     -- Once the marker is created, re-updates every client
     syncMarkersToAll()
@@ -42,13 +34,7 @@ function updateMarker(id, data)
     local src = source
     if not playerIsAllowed(src) then return end
 
-    MySQL.update.await(
-        'UPDATE `omi_markers` SET name = ?, texture = ?, size = ?, color_r = ?, color_g = ?, color_b = ?, pos_x = ?, pos_y = ?, pos_z = ?, distance = ?, job = ?, transparency = ? WHERE id = ?',
-        {
-            data.name, data.texture, data.size or 1, data.color_r, data.color_g, data.color_b,
-            data.pos_x, data.pos_y, data.pos_z, data.distance or 0, data.job or nil, data.transparency or 200, id,
-        }
-    )
+    DB.UpdateMarker(id, data)
 
     -- Once the marker is updated, re-updates every client
     syncMarkersToAll()
@@ -60,7 +46,7 @@ function deleteMarker(id)
     local src = source
     if not playerIsAllowed(src) then return end
 
-    MySQL.query.await('DELETE FROM `omi_markers` WHERE id = ?', { id })
+    DB.RemoveMarker(id)
 
     -- Once the marker is deleted, notify every client
     syncMarkersToAll()

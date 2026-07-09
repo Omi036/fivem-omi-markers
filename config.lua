@@ -21,6 +21,7 @@ Config.AceGroups = {
 
 
 -- Advanced configuration
+Config.CreateTableAutomatically = true -- Whether it should create the db table on its own 
 Config.JobRefreshInterval = 3000 -- (ms) How much time has to pass to re-update the job
 
 Config.ScanInterval = 400 -- (ms) How much time has to pass to re-scan for markers

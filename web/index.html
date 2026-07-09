@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markers</title>
+    <link rel="stylesheet" href="styles/index.css">
+    <script defer src="scripts/utils.js"></script>
+    <script defer src="scripts/index.js"></script>
+</head>
+
+
+<body>
+    <!-- Main container -->
+    <div class="container hide">
+        <div class="panel">
+
+            <div class="toppanel">
+                <div lang-key="title" class="title label">Omi's Markers</div>
+                <button lang-key="reload" onclick="reload()">Recargar</button>
+            </div>
+
+            <div class="search">
+                <input placeholder-lang-key="search" id="searchbar" type="text" placeholder="Buscar marcador">
+                <button onclick="loadEdit()">+</button>
+            </div>
+
+            <div class="separator"></div>
+
+            <!-- Markers section will be loaded here -->
+            <div id="loader"></div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+
+<!-- Markers will be loaded in this section -->
+<template id="section-markers">
+</template>
+
+
+<!-- Creation or edit form -->
+<template id="section-edit">
+    <div class="inputs">
+        <label lang-key="form_name" for="name">Nombre descriptivo</label>
+        <input placeholder-lang-key="form_name_placeholder" id="id_name" class="full-w" name="name" type="text" placeholder="Nombre" value="{{NAME}}">
+
+        <label lang-key="form_texture" for="texture">Textura (0-43)</label>
+        <input type="number" name="texture" id="id_texture" min="0" max="43" step="1" value="{{TEXTURE}}">
+
+        <label lang-key="form_size" for="size">Tamaño</label>
+        <input type="number" name="size" id="id_size" min="1" step="1" value="{{SIZE}}">
+
+        <label lang-key="form_color" for="color">Color</label>
+        <input type="color" id="id_color" value="{{COLOR}}">
+
+        <label lang-key="form_alpha" for="transparency">Transparencia (0-255)</label>
+        <input type="number" id="id_transparency" value="{{TRANSPARENCY}}">
+
+        <div class="coords">
+            <div class="input">
+                <label lang-key="form_pos_x" for="x">Pos X</label>
+                <input type="number" name="x" id="id_x" value="{{X}}">
+            </div>
+            <div class="input">
+                <label lang-key="form_pos_y" for="x">Pos Y</label>
+                <input type="number" name="y" id="id_y" value="{{Y}}">
+            </div>
+            <div class="input">
+                <label lang-key="form_pos_z" for="x">Pos Z</label>
+                <input type="number" name="z" id="id_z" value="{{Z}}">
+            </div>
+            <button type="button" onclick="fillPlayerCoords()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"
+                    class="icon icon-tabler icons-tabler-filled icon-tabler-map-pin">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path
+                        d="M18.364 4.636a9 9 0 0 1 .203 12.519l-.203 .21l-4.243 4.242a3 3 0 0 1 -4.097 .135l-.144 -.135l-4.244 -4.243a9 9 0 0 1 12.728 -12.728zm-6.364 3.364a3 3 0 1 0 0 6a3 3 0 0 0 0 -6" />
+                </svg>
+            </button>
+        </div>
+        
+        <label lang-key="form_distance" for="distance">Distancia a mostrar?</label>
+        <input type="number" name="distance" id="id_distance" value="{{DISTANCE}}">
+
+        <label lang-key="form_job" for="job">Trabajo (opcional)</label>
+        <input placeholder-lang-key="form_job_placeholder" type="text" name="job" id="id_job" placeholder="Ej: police" value="{{JOB}}">
+
+        <p class="error"></p>
+
+        <div class="confirm">
+            <button lang-key="button_cancel" id="edit_cancel" onclick="showMenu()">Cancelar</button>
+            <button lang-key="button_save" onclick="saveMarker({{ID}})">Guardar</button>
+        </div>
+    </div>
+</template>

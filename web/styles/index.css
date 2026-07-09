@@ -1,0 +1,350 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap");
+
+:root {
+    --border-radius: 10px;
+    --border-radius-labels: 5px;
+    --container-width: 500px;
+    --container-height: 90vh;
+    --body-margin-right: 3vw;
+
+    --container-border: 1px dashed rgb(50, 50, 50);
+    --background-color: rgba(0, 0, 3, 0.92);
+
+    --input-background: #1c1c1c;
+    --input-border: 1px solid #2c2c2c;
+
+    --input-background-hover: #2c2c2c;
+    --input-border-hover: 1px solid #525254;
+
+    --error-message-color: #c83c3c;
+
+    --cancel-background: #30212b;
+    --cancel-border: 1px solid rgb(100, 60, 65);
+
+    --cancel-background-hover: #752f2f;
+    --cancel-border-hover: 1px solid rgb(189, 119, 128);
+
+    --font-color: #ffffff;
+    --font-weight: 300;
+    --font-style: italic;
+    --font-family: "Bebas Neue";
+    --letter-spacing: 0.1vh;
+    --font-size: 1vw;
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+
+    color: var(--font-color);
+    font-family: var(--font-family);
+    font-weight: var(--font-weight);
+    font-style: var(--font-style);
+    letter-spacing: var(--letter-spacing);
+    font-size: var(--font-size);
+}
+
+
+body {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+
+    width: 100vw;
+    height: 100vh;
+
+    box-sizing: border-box;
+    padding-right: var(--body-margin-right);
+}
+
+#loader { height: 100%; }
+.full-w { width: 100%; }
+
+
+/* A label is a container with preset style */
+.label {
+    background-color: var(--input-background);
+    border: var(--input-border);
+    border-radius: var(--border-radius-labels);
+    box-sizing: border-box;
+    padding: 7px 14px 7px 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Contains the whole window */
+.container {
+    border-radius: var(--border-radius);
+    height: var(--container-height);
+    width: var(--container-width);
+
+    border: var(--container-border);
+
+    box-sizing: border-box;
+    padding: 3px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 150ms ease-in-out;
+}   
+
+/* Hidden container */
+.container.hide {
+    opacity: 0;
+    transform: translateY(-50px);
+}
+
+
+
+/* The visible sidebar */
+.panel {
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+    padding: 20px;
+
+    width: 100%;
+    height: 100%;
+
+    border: 1px solid var(--border-color);
+    background-color: var(--background-color);
+    border-radius: var(--border-radius);
+
+    gap: 5px;
+    overflow-y: scroll;
+}
+
+::-webkit-scrollbar {
+    background-color: transparent;
+}
+
+
+
+.title {
+    width: max-content;
+    cursor: pointer;
+    transition: all 200ms ease-in-out;
+}
+
+.title:hover {
+    background-color: var(--input-background-hover);
+    border: var(--input-border-hover);
+    outline: none;
+}
+
+
+
+/* INPUTS */
+input {
+    background-color: var(--input-background);
+    border: var(--input-border);
+    border-radius: var(--border-radius-labels);
+    box-sizing: border-box;
+    padding: 7px 14px 7px 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: .8rem;
+    transition: border 200ms ease-in-out;
+}
+
+button {
+    background-color: var(--input-background);
+    border: var(--input-border);
+    border-radius: var(--border-radius-labels);
+    box-sizing: border-box;
+    padding: 7px 14px 7px 10px;
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: .8rem;
+    transition: all 200ms ease-in-out;
+}
+
+button:disabled {
+    filter: grayscale(.8) brightness(.7);
+}
+
+button:hover {
+    background-color: var(--input-background-hover);
+    border: var(--input-border-hover);
+    outline: none;
+}
+
+input:active, input:focus {
+    border: var(--input-border-hover);
+    outline: none;
+}
+
+select, option {
+    background-color: var(--input-background);
+    border: var(--input-border);
+    border-radius: var(--border-radius-labels);
+    box-sizing: border-box;
+    padding: 7px 14px 7px 10px;
+}
+
+
+
+/* SEARCH */
+.search {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.search input {
+    width: 89%;
+}
+
+.search button {
+    width: 9%;
+}
+
+
+
+.separator {
+    width: 100%;
+    height: 1px;
+    margin: 10px 0;
+
+    border-bottom: var(--input-border)
+}
+
+
+
+/* MARKER PREVIEW */
+.marker {
+    flex-direction: row;
+    justify-content: flex-start;
+    margin-bottom: 10px;
+}
+
+.marker button.edit {
+    margin-left: auto;
+    margin-right: 8px;
+}
+
+.marker button {
+    padding: 6px;
+}
+
+.marker button.delete {
+    background-color: var(--cancel-background);
+    border: var(--cancel-border);
+}
+
+.marker button.delete:hover {
+    background-color: var(--cancel-background-hover);
+    border: var(--cancel-border-hover);
+}
+
+.marker_coords {
+    color: #888888;
+    font-size: .8rem;
+}
+
+
+
+/* FORM */
+.coords {
+    display: flex;
+    flex-direction: row ;
+    justify-content: space-between;
+    align-items: end;
+
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.coords .input {
+    width: 30%;
+    box-sizing: border-box;
+}
+
+.coords .input input {
+    width: 100%;
+}
+
+.coords button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 7%;
+    padding: 0;
+    height: calc(1rem + 18px);
+}
+
+.coords button svg {
+    width: 50%;
+}
+
+.inputs input, select, .coords {
+    margin-bottom: 20px;
+}
+
+.coords input {
+    margin: 0;
+}
+
+.inputs {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+/* Error text */
+.error {
+    text-align: center;
+    margin-top: auto;
+    margin-bottom: 10px;
+    color: var(--error-message-color)
+}
+
+.toppanel button{
+    margin-top: 10px;
+}
+
+
+
+
+.confirm {
+    width: 100%;
+    height: 50px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.confirm button {
+    width: 40%;
+}
+
+#edit_cancel {
+    background-color: var(--cancel-background);
+    border: var(--cancel-border);
+}
+
+#edit_cancel:hover {
+    background-color: var(--cancel-background-hover);
+    border: var(--cancel-border-hover);
+}

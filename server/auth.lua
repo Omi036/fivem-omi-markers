@@ -6,7 +6,7 @@ local function checkWithAce(src)
     for _, group in ipairs(playerGroups) do
 
         -- Iterates through each allowed group to see if it matches
-        for _, allowedGroup in ipairs(Config.AceGroups) do
+        for _, allowedGroup in ipairs(Config.AllowedGroups) do
             if group == allowedGroup then
                 return true
             end
@@ -20,14 +20,10 @@ end
 -- Functions not yet implemented, you can code them on your own
 
 -- local function checkWithOx(src)
---     return true
 -- end
-
 
 -- local function checkWithEs(src)
---     return true
 -- end
-
 
 -- Receives the user source and should return true if the user can access the panel or false otherwise
 local function checkWithCustom(src)

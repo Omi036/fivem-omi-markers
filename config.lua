@@ -7,7 +7,7 @@ Config.Lang = "en" -- Language of the resource
 Config.MenuCommand = "admin_marker" -- Command name that will be shown
 
 
--- Auth for opening the admin pannel and managing markers
+-- Auth for opening the admin panel and managing markers
 Config.Auth = "ace" -- Which auth system to use 
 
 Config.AuthBypass = { -- Identifiers that will always have permission
@@ -15,7 +15,7 @@ Config.AuthBypass = { -- Identifiers that will always have permission
     "discord:123456789"
 }
 
-Config.AceGroups = {
+Config.AllowedGroups = { -- groups perms allowed to use the panel
     "admin"
 }
 

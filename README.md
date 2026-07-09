@@ -3,7 +3,7 @@
 <div align="center">
   <h3>Omi's Markers</h3>
   <p align="center">
-    A FiveM Resource for managing resources in-game.
+    A FiveM Resource for managing markers in-game.
     <br />
     <a href="#getting-started">Take a Try</a>
     ·

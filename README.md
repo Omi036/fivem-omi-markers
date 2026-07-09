@@ -43,6 +43,8 @@ I wanted to focus on making the code fully human, readable, commented and, more 
 
 It's impossible to make a completely bugless code, but it's very possible to make easy to fix code.
 
+<br/>
+
 ## Getting Started
 
 ### Prerequisites
@@ -92,12 +94,15 @@ Config.ActiveWaitInterval = 100 -- (ms) How much time has to pass to check for n
 Config.Debug = true -- Whether it should output feedback to console
 ```
 
+<br/>
+
 ## Usage
 Make sure that you have enough perms, and execute the command you configured in the `config.lua`, which is `/omi_markers` by default.  
 
 That will open the menu on the sidebar.  
 The menu is very intuitive, every button does what you think it does.
 
+<br/>
 
 ## Development
 The whole code is human made: commented, cleaned, refactorised, and optimised; so you are more than welcome to modify the script yourself!
@@ -113,6 +118,8 @@ You can also edit/create new languages in the `/lang/` folder.
 Finally, if you want to change the style of the code, you can edit the `/web/styles/index.css` (or any of the web files).
 
 If you want to touch anything else or make custom functionality, you are allowed and invited to code your own, I made sure that the code was legible, commented and coherent.
+
+<br/>
 
 ## License
 *TLDR: You can do anything you want with the code but editing, moving or removing the `LICENSE` file.*
